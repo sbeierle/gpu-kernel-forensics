@@ -1,38 +1,34 @@
 # GPU Kernel Forensics
 
-Cross-layer root-cause analysis, hypothesis verification, and standalone diagnostic harnesses for LLM inference runtimes (**vLLM**, **SGLang**, **TensorRT-LLM**, **FlashInfer**) across **NVIDIA CUDA** (Blackwell / Hopper) and **AMD ROCm** (CDNA / RDNA).
+Root-cause investigations and standalone reproduction harnesses for LLM inference runtimes (**vLLM**, **SGLang**, **TensorRT-LLM**, **FlashInfer**) on **NVIDIA CUDA** and **AMD ROCm**.
 
-## Focus
+## Scope
 
-Modern GPU serving failures rarely originate inside pure math routines. Most severe incidents occur at **abstraction boundaries** — where Python schedulers, tensor layouts, FFI guards, or CUDA/HIP graph capture make implicit assumptions about physical hardware buffers, occupancy, or cross-rank synchronization.
+This repository documents isolated runtime and kernel bugs with minimal, zero-dependency Python reproducers (`harnesses/`) so maintainers and hardware owners can verify root causes quickly without digging through full serving stacks.
 
-This repository focuses on:
-1. **Hypothesis-Driven Root-Cause Audits:** Tracing symptoms from serving logs down to exact C++/CUDA/HIP/PTX dispatch contracts.
-2. **Standalone Diagnostic Harnesses:** Self-contained, zero-framework-dependency Python scripts (`harnesses/`) with mandatory positive controls and explicit numerical tolerances so maintainers and hardware owners can verify claims in seconds.
+## Repository Layout
 
-## Failure Taxonomy
+| Directory | Contents |
+| :--- | :--- |
+| [`audits/cuda-graphs/`](audits/cuda-graphs/) | Graph capture/replay failures, module lifecycle issues, and static graph workspace limits. |
+| [`audits/workspaces-and-tiles/`](audits/workspaces-and-tiles/) | Split-K scratch sizing, shared-memory bounds, register pressure, and tile alignment bugs. |
+| [`audits/state-and-strides/`](audits/state-and-strides/) | Non-contiguous tensor reads, dropped in-place updates, and uninitialized reduction buffers. |
+| [`audits/distributed-sync/`](audits/distributed-sync/) | Cross-rank collective mismatches, barrier epoch collisions, and multi-worker startup hangs. |
+| [`audits/triage-notes/`](audits/triage-notes/) | Phase-marker traces and eliminated hypotheses from multi-node / multi-backend triage. |
+| [`harnesses/`](harnesses/) | Self-contained, single-file reproduction scripts (`templates/standalone_repro_template.py`). |
 
-| Directory | Failure Class | Typical Boundary Collision |
-| :--- | :--- | :--- |
-| [`audits/01-cuda-graph-and-lifetime/`](audits/01-cuda-graph-and-lifetime/) | **CUDA/HIP Graph & Lifetime** | Program eviction (`cuModuleUnload`), fixed graph workspaces, or stale addresses during `cuGraphLaunch` replay. |
-| [`audits/02-tile-grid-and-workspace-bounds/`](audits/02-tile-grid-and-workspace-bounds/) | **Tile, Grid & Workspace Bounds** | VGPR register spills on odd batch sizes, shared-memory caps (`< 128 KiB`), or unaligned tile dimensions. |
-| [`audits/03-silent-state-and-stride-drift/`](audits/03-silent-state-and-stride-drift/) | **Silent State & Stride Drift** | Uninitialized split-K reductions, stale epoch barriers, dropped in-place mutations, or non-contiguous byte reads. |
-| [`audits/04-ownership-and-cross-rank-sync/`](audits/04-ownership-and-cross-rank-sync/) | **Ownership & Cross-Rank Sync** | Asymmetric TP/EP collective counts, pure-NCCL CPU tensor broadcasts, or multi-PID driver context multipliers. |
-| [`audits/05-harness-artifacts-and-triage/`](audits/05-harness-artifacts-and-triage/) | **Harness Artifacts & Triage** | Eager CUPTI launch-skew illusions, padding-masked benchmarks, and disproved hypotheses kept for forensic discipline. |
+## Verification Standards
 
-## Forensic Ground Rules
-
-1. **Pin exact state:** Record repo commit SHA / tag, driver, CUDA/ROCm, PyTorch, and compiler/DSL versions.
-2. **Mirror the real caller:** Match launcher tile sizes, padded dimensions, grid shapes, and graph-capture semantics.
-3. **Mandatory positive control:** Every harness must first fail on a known-broken condition or deliberately corrupted input before trusting a passing result.
-4. **Explicit FP32 tolerances:** Report `max_abs_diff` and `rtol`/`atol` against an `FP32` reference; reserve "bitwise identical" strictly for exact matches.
-5. **Label verification scope:** Explicitly separate `static_audit`, `cpu_mirror`, `local_gpu`, and `target_hw` measurements.
+1. **Exact versioning:** Every report pins the target commit SHA/tag, driver, CUDA/ROCm, and PyTorch versions.
+2. **Caller fidelity:** Reproducers mirror actual launcher tile sizes, padded shapes, and graph-capture constraints.
+3. **Positive control first:** Harnesses intentionally trigger a known failure mode before validating a passing path.
+4. **Explicit tolerances:** Numerical checks report `max_abs_diff` and `atol`/`rtol` against an `FP32` reference.
+5. **Clear scope labels:** Measurements are explicitly tagged as `static_audit`, `cpu_mirror`, `local_gpu`, or `target_hw`.
 
 ## Archive (Volume 1)
 
-Earlier chronological investigations (`CASE-001` through `CASE-019`) and initial upstream PRs are preserved in [`sbeierle/inference-fail-lab`](https://github.com/sbeierle/inference-fail-lab).
+Earlier chronological case logs (`CASE-001` through `CASE-019`) and initial upstream patches are preserved in [`sbeierle/inference-fail-lab`](https://github.com/sbeierle/inference-fail-lab).
 
-## Author
+## Maintainer
 
-**Stefan Beierle** — Independent AI Systems & Runtime Failure Analyst  
-Focus: Cross-layer GPU runtime forensics, mechanistic LLM activation steering, air-gapped serving infrastructure.
+**Stefan Beierle** — Independent AI Systems & GPU Runtime Analyst

@@ -1,0 +1,15 @@
+# Local recon, raw telemetry, and scratch environments (never commit)
+recon/
+data/
+notes/
+results/
+telemetry/
+*.db
+*.sqlite
+*.patch
+*.log
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

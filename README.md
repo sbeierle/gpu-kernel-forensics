@@ -6,6 +6,12 @@ Root-cause investigations and standalone reproduction harnesses for LLM inferenc
 
 This repository documents isolated runtime and kernel bugs with minimal, zero-dependency Python reproducers (`harnesses/`) so maintainers and hardware owners can verify root causes quickly without digging through full serving stacks.
 
+## Investigations & Active Triage
+
+| Target | Hardware / Stack | Failure Signature | Scope | Report & Upstream |
+| :--- | :--- | :--- | :--- | :--- |
+| **`vllm#72991`** (`v0.34.0`) | `4x NVIDIA GB200` (`SM100`, `TP=4`), `GLM-5.3-NVFP4`, `FLASHINFER_MLA_SPARSE` | Silent token duplication/truncation under `enable_adaptive_verification=true` (`MTP` & `DFlash`) | `static_audit` | [Triage Report](audits/triage-notes/vllm_72991_adaptive_verification.md) · [Upstream Comment](https://github.com/vllm-project/vllm/issues/72991#issuecomment-7564579875) |
+
 ## Repository Layout
 
 | Directory | Contents |

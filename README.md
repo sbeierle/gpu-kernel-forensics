@@ -8,9 +8,10 @@ This repository documents isolated runtime and kernel bugs with minimal, zero-de
 
 ## Investigations & Active Triage
 
-| Target | Hardware / Stack | Failure Signature | Scope | Report & Upstream |
-| :--- | :--- | :--- | :--- | :--- |
-| **`vllm#72991`** (`v0.34.0`) | `4x NVIDIA GB200` (`SM100`, `TP=4`), `GLM-5.3-NVFP4`, `FLASHINFER_MLA_SPARSE` | Silent token duplication/truncation under `enable_adaptive_verification=true` (`MTP` & `DFlash`) | `static_audit` | [Triage Report](audits/triage-notes/vllm_72991_adaptive_verification.md) · [Upstream Comment](https://github.com/vllm-project/vllm/issues/72991#issuecomment-7564579875) |
+| Case | Target | Hardware / Stack | Failure Signature | Scope | Report & Upstream |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`CASE-020`** | **`vllm#72991`** (`v0.34.0`) | `4x NVIDIA GB200` (`SM100`, `TP=4`), `GLM-5.3-NVFP4`, `FLASHINFER_MLA_SPARSE` | Silent token duplication/truncation under `enable_adaptive_verification=true` (`MTP` & `DFlash`) | `static_audit` | [Triage Report](audits/triage-notes/vllm_72991_adaptive_verification.md) · [Upstream Comment](https://github.com/vllm-project/vllm/issues/72991#issuecomment-7564579875) |
+| **`CASE-021`** | **`flashinfer#10695`** (`fef5cf793`) | `4x NVIDIA GB200` / `GB300` / `Rubin` (`SM100`/`103`/`107`, `EP=4`), `moe_ep` (`nvlink_one_sided` + `prims_ts`) | Post-autotune `CUDAGraph` capture invalidation amplified by asymmetric `barrier` vs. `all_gather_object` into 300s dispatch traps, `SIGSEGV`, or 256 TiB OOM | `static_audit` | [Audit Report](audits/distributed-sync/flashinfer_10695_moe_ep_prims_ts_hang.md) · [Upstream](https://github.com/flashinfer-ai/flashinfer/issues/10695#issuecomment-HIER_ID_EINSETZEN) |
 
 ## Repository Layout
 

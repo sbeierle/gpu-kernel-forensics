@@ -11,7 +11,10 @@ across all three affected entry points of _cutedsl_low_latency_blockscaled_gemm_
 Note: offset 16 on b_descale specifically tests kernel sfa_ptr (assumed_align=32).
 """
 import sys
-import torch
+try:
+    import torch
+except ModuleNotFoundError:
+    torch = None
 
 
 def at_byte_offset(x: torch.Tensor, offset: int) -> torch.Tensor:
@@ -24,7 +27,7 @@ def at_byte_offset(x: torch.Tensor, offset: int) -> torch.Tensor:
 
 
 def main() -> int:
-    if not torch.cuda.is_available():
+    if torch is None or not torch.cuda.is_available():
         print("SKIP: CUDA device required (SM100/SM103/SM107).")
         return 0
     major, minor = torch.cuda.get_device_capability()

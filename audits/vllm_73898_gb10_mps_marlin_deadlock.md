@@ -1,4 +1,4 @@
-# CASE-026: `vllm-project/vllm#73898` - GB10 (`sm_121`) CUDA MPS Cross-Block Spinlock and Core-Dump Register Forensics
+# CASE-025: `vllm-project/vllm#73898` - GB10 (`sm_121`) CUDA MPS Cross-Block Spinlock and Core-Dump Register Forensics
 
 - **Upstream Issue:** https://github.com/vllm-project/vllm/issues/73898
 - **Upstream Comment:** https://github.com/vllm-project/vllm/issues/73898#issuecomment-7699073755

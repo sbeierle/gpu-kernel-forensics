@@ -1,4 +1,4 @@
-# CASE-027: `sgl-project/sglang#57431` - DeepSeek-V4.1 on H200 (`SM90`): `KVLayout.V4` Skips FP8 `G32` Rounding on RoPE Channels
+# CASE-026: `sgl-project/sglang#57431` - DeepSeek-V4.1 on H200 (`SM90`): `KVLayout.V4` Skips FP8 `G32` Rounding on RoPE Channels
 
 - **Upstream Issue:** https://github.com/sgl-project/sglang/issues/57431
 - **Upstream Comment:** https://github.com/sgl-project/sglang/issues/57431#issuecomment-7715241332

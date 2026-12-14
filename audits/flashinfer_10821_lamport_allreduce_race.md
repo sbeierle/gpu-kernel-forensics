@@ -1,4 +1,4 @@
-# CASE-024: `flashinfer-ai/flashinfer#10821` - One-Shot Lamport AllReduce `-0` Sentinel Race on NVLink 5
+# CASE-023: `flashinfer-ai/flashinfer#10821` - One-Shot Lamport AllReduce `-0` Sentinel Race on NVLink 5
 
 - **Upstream Issue:** https://github.com/flashinfer-ai/flashinfer/issues/10821
 - **Prior Fix Precedent:** https://github.com/flashinfer-ai/flashinfer/pull/6630 (same slot-indexing bug in two-shot Lamport AllReduce)

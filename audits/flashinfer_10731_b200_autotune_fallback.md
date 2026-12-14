@@ -1,4 +1,4 @@
-# CASE-025: `flashinfer-ai/flashinfer#10731` - B200 In-Process Autotuner Silent Fallback to `tactic=-1`
+# CASE-024: `flashinfer-ai/flashinfer#10731` - B200 In-Process Autotuner Silent Fallback to `tactic=-1`
 
 - **Upstream Issue:** https://github.com/flashinfer-ai/flashinfer/issues/10731
 - **Hardware / Target:** NVIDIA B200 (`SM100`), `flashinfer-python` without `flashinfer-jit-cache`

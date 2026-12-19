@@ -19,5 +19,5 @@ In `moefinalize_allreduce_fusion_kernel_oneshot_lamport` (`include/flashinfer/co
 
 ## 2. Maintainer Hardware Confirmation & Cold-JIT Watchdog Distinction
 
-- **4× B100 (`SM100`) Confirmation (`@kahyunnam`):** Reproduced **7 / 7 hangs** (300 s timeout) on `v0.7.8rc3` in `test_moe_finalize_allreduce_unified_api[1.0-128-4-True-dtype1-4]`. Changing line 1413 to poll `comm.data_bufs[params.rank]` (PR `#10882`) resolved the deadlock completely (**all 32 finalize cases pass in ~15 s warm**).
+- **4× B100 (`SM100`) Confirmation (`@kahyunnam`):** Reproduced **7 / 7 hangs** (300 s timeout) on `v0.7.8rc3` in `test_moe_finalize_allreduce_unified_api[1.0-128-4-True-dtype1-4]`. Changing line 1413 to poll `comm.data_bufs[params.rank]` (PR `#10882`, merged 2026-12-17) resolved the deadlock completely (**all 32 finalize cases pass in ~15 s warm**).
 - **CI Triage Caveat (Cold JIT Build vs. Deadlock):** On `4x B200` and `4x GB200`, cold JIT compilation consumes **~235 s** of pytest's 300 s watchdog even on healthy nodes, raising the identical `AssertionError: ranks did not finish within 300s; possible distributed deadlock` timeout without an actual kernel hang. Distinguishing the two requires checking whether the CI job ran with a cold JIT cache.

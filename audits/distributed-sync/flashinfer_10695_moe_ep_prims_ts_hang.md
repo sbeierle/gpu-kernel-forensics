@@ -1,8 +1,8 @@
 # Static Audit (`CASE-021`): `flashinfer#10695` — MoE-EP `prims_ts` Post-Autotune Hang & Asymmetric Collective Amplification
 
 - **Case ID:** `CASE-021`
-- **Upstream Issue:** https://github.com/flashinfer-ai/flashinfer/issues/10695#issuecomment-HIER_ID_EINSETZEN
-- **Upstream Comment:** https://github.com/flashinfer-ai/flashinfer/issues/10695#issuecomment-HIER_ID_EINSETZEN
+- **Upstream Issue:** https://github.com/flashinfer-ai/flashinfer/issues/10695
+- **Upstream Comment:** https://github.com/flashinfer-ai/flashinfer/issues/10695#issuecomment-7655670641
 - **Target Runtime & Commit:** `flashinfer` `fef5cf793` (`main`)
 - **Hardware & Workload:** `4x NVIDIA GB200` (`SM100`), `4x GB300` (`SM103`), `4x Vera Rubin` (`SM107`, VR NVL72), `EP=4`, `benchmarks/moe_ep/bench_moe_ep.py --comm nvlink_one_sided --compute prims_ts`
 - **Subsystem & Boundary:** Benchmark error recovery (`bench_moe_ep.py` / `ProcessGroupNCCL`) -> `CUDAGraph` capture -> one-sided NVLink kernels (`nvlink_one_sided_alltoall.cu`, `moeAlltoAllKernels.cu`, `moe_alltoall_sentinel.cuh`)
